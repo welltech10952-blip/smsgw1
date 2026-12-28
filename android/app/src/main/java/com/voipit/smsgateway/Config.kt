@@ -11,11 +11,11 @@ object Config {
     private const val KEY_TOKEN = "device_token"
 
     /**
-     * The auth token authenticates every /api/android/* call this phone
-     * makes, so it's kept in EncryptedSharedPreferences (AES-256, key held
-     * in the Android Keystore) rather than plain prefs — anyone who pulled
-     * it off the device could otherwise read group traffic or send SMS as
-     * this number.
+     * The auth token authenticates every api/android call this phone makes,
+     * so it's kept in EncryptedSharedPreferences (AES-256, key held in the
+     * Android Keystore) rather than plain prefs — anyone who pulled it off
+     * the device could otherwise read group traffic or send SMS as this
+     * number.
      */
     private fun prefs(context: Context): SharedPreferences {
         val masterKey = MasterKey.Builder(context)
