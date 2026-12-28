@@ -32,6 +32,12 @@ class RelayService : Service() {
         private const val CHANNEL_ID = "relay_status"
         private const val NOTIFICATION_ID = 1
         private const val POLL_INTERVAL_MS = 8_000L
+
+        // Gap between consecutive SMS sends from this phone's own SIM. Firing
+        // several messages back-to-back (e.g. relaying to a whole group) looks
+        // like spam/bulk behavior to carriers and Android's own SMS heuristics,
+        // so this paces them out instead of sending as fast as the loop allows.
+        private const val SEND_SPACING_MS = 1_500L
     }
 
     private val scope = CoroutineScope(Dispatchers.IO + Job())
@@ -74,10 +80,11 @@ class RelayService : Service() {
 
     private fun api(): RelayApi = RelayApi(Config.getServerUrl(this), Config.getToken(this))
 
-    private fun pollOnce() {
+    private suspend fun pollOnce() {
         val relay = api()
         val pending = relay.fetchOutbox()
-        for (item in pending) {
+        pending.forEachIndexed { index, item ->
+            if (index > 0) delay(SEND_SPACING_MS)
             val (success, error) = sendSms(item.to, item.body)
             relay.ack(item.id, success, error)
         }
