@@ -32,7 +32,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Setup token (from the admin page)"
-        android:inputType="textPassword"
+        android:inputType="textVisiblePassword"
         android:layout_marginTop="8dp" />
 
     <Button
