@@ -9,9 +9,9 @@ import java.nio.charset.StandardCharsets
 data class OutboxItem(val id: Int, val to: String, val body: String)
 
 /**
- * Talks to the smsrelay server's /api/android/* endpoints. Server URL and
- * auth token come from Config; every call is a plain blocking HTTP request,
- * so callers must run this off the main thread.
+ * Talks to the smsrelay server's api/android endpoints (inbound, outbox,
+ * ack). Server URL and auth token come from Config; every call is a plain
+ * blocking HTTP request, so callers must run this off the main thread.
  */
 class RelayApi(private val serverUrl: String, private val token: String) {
 
