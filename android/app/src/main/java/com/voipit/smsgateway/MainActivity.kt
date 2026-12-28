@@ -20,6 +20,10 @@ class MainActivity : AppCompatActivity() {
     private val requiredPermissions = buildList {
         add(Manifest.permission.RECEIVE_SMS)
         add(Manifest.permission.SEND_SMS)
+        // Some devices (dual-SIM, certain OEM builds) need this for
+        // SmsManager to resolve the right subscription even though it's
+        // not in the official SmsManager docs as required.
+        add(Manifest.permission.READ_PHONE_STATE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             add(Manifest.permission.POST_NOTIFICATIONS)
         }
